@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+:root {
+  --kh-black: #050505;
+  --kh-dark: #080b10;
+  --kh-card: #0d1117;
+  --kh-surface: #11161d;
+  --kh-blue: #00b4ff;
+  --kh-cyan: #00e5ff;
+  --kh-silver: #e2e8f0;
+  --kh-white: #f8fafc;
+  --kh-accent: #38bdf8;
+  --font-heading: 'Oswald', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--kh-black);
+  color: var(--kh-white);
+  cursor: none;
+}
+
+@media (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+}
+
+::selection {
+  background: rgba(0, 180, 255, 0.35);
+}
+
+.kh-gradient-text {
+  background: linear-gradient(135deg, #00e5ff 0%, #00b4ff 50%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.kh-hero-glow {
+  background: radial-gradient(circle at 50% 0%, rgba(0, 180, 255, 0.18), transparent 55%);
+}
+
+.kh-card-glow {
+  box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.06), 0 16px 48px -20px rgba(0, 0, 0, 0.8);
+}
+
+.kh-card-glow:hover {
+  box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.25), 0 28px 60px -18px rgba(0, 180, 255, 0.25);
+}
+
+.kh-btn-primary {
+  background: linear-gradient(135deg, #00b4ff 0%, #0077ff 100%);
+  box-shadow: 0 10px 32px -8px rgba(0, 180, 255, 0.55);
+}
+
+.kh-btn-primary:hover {
+  background: linear-gradient(135deg, #00e5ff 0%, #00b4ff 100%);
+  box-shadow: 0 14px 40px -8px rgba(0, 229, 255, 0.65);
+}
+
+.kh-btn-outline {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.kh-btn-outline:hover {
+  border-color: rgba(0, 229, 255, 0.5);
+  background: rgba(0, 229, 255, 0.08);
+}
+
+.kh-grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.kh-glass {
+  background: rgba(13, 17, 23, 0.65);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Custom cursor */
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: #00e5ff;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.15s, height 0.15s, background 0.15s;
+  mix-blend-mode: difference;
+}
+
+.cursor-ring {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, border-color 0.2s;
+}
+
+.cursor-ring.hover {
+  width: 64px;
+  height: 64px;
+  border-color: rgba(0, 229, 255, 0.85);
+}
+
+@media (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
+
+/* Marquee */
+.kh-marquee {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.kh-marquee-content {
+  display: flex;
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
